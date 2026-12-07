@@ -1,0 +1,117 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "AmbiRelay",
+        "data": {
+          "tv_entry": "Paired Philips TV",
+          "lights": "Lights to sync",
+          "color_source": "Ambilight color source",
+          "include_off_lights": "Turn on selected lights that are off",
+          "brightness": "Brightness",
+          "intensity": "Intensity",
+          "smoothing_ms": "Dimming smoothing",
+          "white_temperature": "Shared white temperature"
+        },
+        "data_description": {
+          "brightness": "Midpoint of the brightness range.",
+          "intensity": "Full span from dark to bright scenes, in percentage points.",
+          "smoothing_ms": "Higher values fade out flashes more gently. Set to 0 for an immediate response.",
+          "white_temperature": "Used by presets without their own white temperature."
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "AmbiRelay is already configured.",
+      "no_paired_tv": "Add and pair a JointSpace 6 TV in the Philips TV integration first."
+    },
+    "error": {
+      "select_lights": "Select at least one light.",
+      "invalid_brightness_range": "Reduce intensity or move brightness toward the middle to keep the range within 1–100%."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "AmbiRelay",
+        "menu_options": {
+          "room": "Room and lights",
+          "transport": "Advanced transport"
+        }
+      },
+      "room": {
+        "title": "AmbiRelay",
+        "data": {
+          "lights": "Lights to sync",
+          "color_source": "Ambilight color source",
+          "include_off_lights": "Turn on selected lights that are off",
+          "brightness": "Brightness",
+          "intensity": "Intensity",
+          "smoothing_ms": "Dimming smoothing",
+          "white_temperature": "Shared white temperature"
+        },
+        "data_description": {
+          "brightness": "Midpoint of the brightness range.",
+          "intensity": "Full span from dark to bright scenes, in percentage points.",
+          "smoothing_ms": "Higher values fade out flashes more gently. Set to 0 for an immediate response.",
+          "white_temperature": "Used by presets without their own white temperature."
+        }
+      },
+      "transport": {
+        "title": "Advanced transport",
+        "data": {
+          "group_identical": "Batch identical light updates",
+          "transport": "Light transport",
+          "level_rate": "Maximum level commands per light per second",
+          "color_rate": "Maximum color commands per light per second",
+          "command_budget": "Maximum direct commands per second",
+          "radio_concurrency": "Maximum concurrent direct commands",
+          "native_transition": "Native transition (ms)",
+          "refresh_interval": "Corrective resend delay (s)"
+        },
+        "data_description": {
+          "group_identical": "Reduces Home Assistant calls. Matching lamps share one in-flight update.",
+          "refresh_interval": "Streaming resends a held target after this delay, then at five times the delay.",
+          "radio_concurrency": "Start with one. Higher concurrency may increase Zigbee latency."
+        }
+      }
+    },
+    "error": {
+      "select_lights": "Select at least one light.",
+      "invalid_brightness_range": "Reduce intensity or move brightness toward the middle to keep the range within 1–100%."
+    }
+  },
+  "selector": {
+    "color_source": {
+      "options": {
+        "average": "Average of all TV zones",
+        "left": "TV left edge",
+        "top": "TV top edge",
+        "right": "TV right edge",
+        "bottom": "TV bottom edge",
+        "spatial": "Spatial (use room layout)"
+      }
+    },
+    "transport": {
+      "options": {
+        "standard": "Standard HA",
+        "zha_fast": "ZHA Fast",
+        "zha_streaming": "ZHA Streaming (experimental)"
+      }
+    }
+  },
+  "entity": {
+    "select": {
+      "color_source": {
+        "state": {
+          "average": "Average of all TV zones",
+          "left": "TV left edge",
+          "top": "TV top edge",
+          "right": "TV right edge",
+          "bottom": "TV bottom edge",
+          "spatial": "Spatial (use room layout)"
+        }
+      }
+    }
+  }
+}

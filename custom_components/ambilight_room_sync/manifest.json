@@ -1,0 +1,15 @@
+{
+  "domain": "ambilight_room_sync",
+  "name": "AmbiRelay",
+  "codeowners": [],
+  "config_flow": true,
+  "dependencies": [
+    "http",
+    "light",
+    "philips_js"
+  ],
+  "integration_type": "service",
+  "iot_class": "local_polling",
+  "single_config_entry": true,
+  "version": "1.0.0"
+}

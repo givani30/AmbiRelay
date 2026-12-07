@@ -1,0 +1,94 @@
+{
+  "title": "Ambilight",
+  "views": [
+    {
+      "title": "Ambilight",
+      "path": "sync",
+      "type": "sections",
+      "max_columns": 1,
+      "sections": [
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "tile",
+              "entity": "switch.ambilight_room_sync",
+              "name": "Room sync",
+              "features": [
+                {
+                  "type": "toggle"
+                }
+              ],
+              "grid_options": {
+                "columns": 12
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "number.ambilight_minimum_brightness",
+              "name": "Brightness",
+              "features": [
+                {
+                  "type": "numeric-input",
+                  "style": "slider"
+                }
+              ],
+              "grid_options": {
+                "columns": 12
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "number.ambilight_maximum_brightness",
+              "name": "Intensity",
+              "features": [
+                {
+                  "type": "numeric-input",
+                  "style": "slider"
+                }
+              ],
+              "grid_options": {
+                "columns": 12
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "select.ambilight_color_source",
+              "name": "Color source",
+              "features": [
+                {
+                  "type": "select-options",
+                  "style": "dropdown"
+                }
+              ],
+              "grid_options": {
+                "columns": 12
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "number.ambilight_white_temperature",
+              "name": "White temperature",
+              "features": [
+                {
+                  "type": "numeric-input",
+                  "style": "slider"
+                }
+              ],
+              "grid_options": {
+                "columns": 12
+              }
+            },
+            {
+              "type": "custom:ambilight-room-card",
+              "entity": "switch.ambilight_room_sync",
+              "grid_options": {
+                "columns": 12
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+set_transport:
+  name: Set transport
+  description: Change how Room Sync sends light updates.
+  fields:
+    transport:
+      name: Transport
+      required: true
+      selector:
+        select:
+          options:
+            - {label: Standard, value: standard}
+            - {label: ZHA Fast, value: zha_fast}
+            - {label: ZHA Streaming (experimental), value: zha_streaming}
+
+transport_diagnostics:
+  name: Transport diagnostics
+  description: Return recent source and transmission rates, timing, and failures.
+
+start_transport_workload:
+  name: Start transport workload
+  description: Run a smooth synthetic sequence on the selected lights while Room Sync is stopped. Use Stop preview to end it early.
+  fields:
+    seconds:
+      name: Duration
+      required: true
+      selector:
+        number:
+          min: 5
+          max: 600
+          unit_of_measurement: s
+    cycles_per_second:
+      name: Color cycle frequency
+      selector:
+        number:
+          min: 0.1
+          max: 1
+          step: 0.1
+          unit_of_measurement: Hz
+
+benchmark_zha_fast:
+  name: Benchmark ZHA Fast
+  description: Compare Standard and Fast on one configured, on XY light while Room Sync is stopped.
+  fields:
+    entity_id:
+      name: Light
+      required: true
+      selector:
+        entity:
+          filter:
+            - domain: light
+              integration: zha
+
+apply_preset:
+  name: Apply preset
+  description: Recall a saved brightness and flash response.
+  fields:
+    preset: &preset
+      name: Preset
+      required: true
+      selector:
+        select:
+          options:
+            - label: Movie
+              value: movie
+            - label: Game
+              value: game
+            - label: Chill
+              value: chill
+
+save_preset:
+  name: Save preset
+  description: Save the current brightness, flash rise, flash fade and update rate.
+  fields:
+    preset: *preset
+
+set_light_layout:
+  name: Set light layout
+  description: Update the position, participation or color source of a lamp.
+  fields:
+    entity_id:
+      name: Light
+      required: true
+      selector:
+        entity:
+          filter:
+            - domain: light
+    x:
+      name: Horizontal position
+      selector:
+        number:
+          min: -1
+          max: 1
+          step: 0.01
+    y:
+      name: Distance from the TV
+      selector:
+        number:
+          min: 0
+          max: 1
+          step: 0.01
+    source:
+      name: Color source
+      selector:
+        select:
+          options:
+            - {label: Use room color source, value: default}
+            - {label: Use position, value: spatial}
+            - {label: Room average, value: average}
+            - {label: Left edge, value: left}
+            - {label: Top edge, value: top}
+            - {label: Right edge, value: right}
+            - {label: Bottom edge, value: bottom}
+    included:
+      name: Include in sync
+      selector:
+        boolean: {}
+    unplaced:
+      name: Clear position
+      selector:
+        boolean: {}
+
+start_preview:
+  name: Start preview
+  description: Play the five-second lighting preview.
+
+stop_preview:
+  name: Stop preview
+  description: End the preview and return to TV sync or restore the lamps.
+
+use_shared_white:
+  name: Use shared white temperature
+  description: Clear the active preset's white temperature override. Save the preset to keep this choice.
